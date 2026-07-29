@@ -1,0 +1,45 @@
+
+public class GymWeightLoss {
+    public static void main(String[] args) {
+        String[] gyms = {"GYM 1", "GYM 2", "GYM 3"};
+        int[][] weight = {
+                {10, 20, 27},
+                {22, 5, 20},
+                {30, 20, 10}
+        };
+
+        System.out.println(" GYM WEIGHTLOSS APPLICATION");
+        System.out.println("==================================================================");
+        System.out.printf("%-10s %-10s %-10s %-10s %-10s %-12s %-10s %-10s%n",
+                "GYM", "M1", "M2", "M3", "TOTAL", "AVG", "MIN", "MAX");
+        System.out.println("===================================================================");
+
+        for (int i = 0; i < gyms.length; i++) {
+            int total = 0;
+            int min = weight[i][0];
+            int max = weight[i][0];
+
+            for (int j = 0; j < weight[i].length; j++) {
+                total += weight[i][j];
+                if (weight[i][j] < min)
+                    min = weight[i][j];
+                if (weight[i][j] > max)
+                    max = weight[i][j];
+            }
+
+            double avg = (double) total / 3;
+
+            System.out.printf("%-10s %-10s %-10s %-10s %-10s %-12s %-10s %-10s%n",
+                    gyms[i],
+                    weight[i][0] + "kg",
+                    weight[i][1] + "kg",
+                    weight[i][2] + "kg",
+                    total + "kg",
+                     min + "kg",     String.format("%.2fkg", avg),
+
+                    max + "kg");
+        }
+        System.out.println("===========================================================");
+    }
+}
+
